@@ -164,7 +164,7 @@ class ListeningHistory(db.Model):
     
     # Relationships
     user = db.relationship('User', back_populates='listening_history')
-    song = db.relationship('Song')
+    song = db.relationship('Song', foreign_keys=[song_id])
     
     def to_dict(self):
         return {
